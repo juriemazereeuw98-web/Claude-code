@@ -1,13 +1,20 @@
 {
   "name": "dont-let-it-wave-first",
   "private": true,
+  "type": "module",
   "scripts": {
-    "voices": "node scripts/voices.mjs",
-    "audio": "node scripts/mix.mjs",
-    "render": "npm run voices && npm run audio && remotion render src/index.ts Reel out/reel.mp4 --codec h264 --video-bitrate 12M --audio-codec aac && remotion still src/index.ts Reel out/cover.png --frame 0"
+    "stills": "node scripts/stills.mjs"
   },
   "dependencies": {
-    "remotion": "4.0.x", "@remotion/cli": "4.0.x", "@remotion/three": "4.0.x",
-    "@react-three/fiber": "8.x", "three": "0.16x", "react": "18.3.1", "react-dom": "18.3.1"
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/cli": "^4.0.242",
+    "@remotion/three": "^4.0.242",
+    "@types/react": "^18.3.12",
+    "@types/three": "^0.169.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.242",
+    "three": "^0.169.0",
+    "typescript": "^5.6.3"
   }
 }
