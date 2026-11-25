@@ -1,0 +1,18 @@
+[
+ {"id":"s01_nar","shot":1,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","tags":"[low, calm]","text":"In this town, shadows don't wave first."},
+ {"id":"s02_nar","shot":2,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","tags":"[warm]","text":"See, when you turn thirteen, your shadow gets a superpower."},
+ {"id":"s03_nar","shot":3,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","tags":"[playful]","text":"The mailman's can fly. The baker's can lift a bus."},
+ {"id":"s04_nar","shot":4,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","tags":"[amused]","text":"And Gary's..."},
+ {"id":"s04_gary","shot":4,"speaker":"GARY","voice":"CwhRBWXzGAHq8TQ4Fs17","tags":"[flat, deadpan]","text":"Mine does toast."},
+ {"id":"s05_nar","shot":5,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","tags":"[quieter]","text":"There's only one rule. Be inside before the streetlights come on."},
+ {"id":"s06_nar","shot":6,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","tags":"[warm]","text":"Today, Juno turned thirteen."},
+ {"id":"s06_juno","shot":6,"speaker":"JUNO","voice":"cgSgspJ2msm6clMCkdW9","tags":"[hopeful, then annoyed]","text":"Come on. Do something!"},
+ {"id":"s07_mum","shot":7,"speaker":"MUM","voice":"EXAVITQu4vr4xnSDxMaL","tags":"[calling from far away]","text":"Juno! Streetlights!"},
+ {"id":"s07_juno","shot":7,"speaker":"JUNO","voice":"cgSgspJ2msm6clMCkdW9","tags":"[distracted]","text":"One more minute."},
+ {"id":"s08_juno","shot":8,"speaker":"JUNO","voice":"cgSgspJ2msm6clMCkdW9","tags":"[small, scared]","text":"Wait... why are you standing up?"},
+ {"id":"s09_nar","shot":9,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","tags":"[whispers, slight smile]","text":"Because I've waited thirteen years.","fx":"creepy"},
+ {"id":"s10_juno","shot":10,"speaker":"JUNO","voice":"cgSgspJ2msm6clMCkdW9","tags":"[shouting, panicked]","text":"Let me out!","fx":"muffle"},
+ {"id":"s11_gary_a","shot":11,"speaker":"GARY","voice":"CwhRBWXzGAHq8TQ4Fs17","tags":"[casual]","text":"Morning, Juno."},
+ {"id":"s11_gary_b","shot":11,"speaker":"GARY","voice":"CwhRBWXzGAHq8TQ4Fs17","tags":"[slowly, suspicious]","text":"Since when are you left-handed?"},
+ {"id":"s12_nar","shot":12,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","tags":"[whispers]","text":"Shhh. Go check yours.","fx":"creepy"}
+]
