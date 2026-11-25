@@ -1,0 +1,6 @@
+{
+  "name": "in-this-town-grandma-gains",
+  "private": true,
+  "description": "Renders the 'In This Town: Grandma Gains' trend video (three.js + headless Chromium).",
+  "dependencies": { "three": "0.170.0" }
+}

@@ -1,0 +1,5 @@
+node_modules/
+stills/
+parts/
+audio/mix_raw.wav
+audio/mix.wav

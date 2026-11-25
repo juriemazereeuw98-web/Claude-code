@@ -1,0 +1,267 @@
+{
+ "total": 52.974,
+ "events": [
+  {
+   "id": "hook1",
+   "t": 0.199,
+   "end": 2.627,
+   "text": "In this town, every grandma knits.",
+   "who": "n"
+  },
+  {
+   "id": "hook2",
+   "t": 2.907,
+   "end": 3.827,
+   "text": "Except me.",
+   "who": "n"
+  },
+  {
+   "id": "huss1",
+   "t": 4.206,
+   "end": 4.659,
+   "text": "Huss...",
+   "who": "n"
+  },
+  {
+   "id": "huss2",
+   "t": 5.008,
+   "end": 5.395,
+   "text": "huss...",
+   "who": "n"
+  },
+  {
+   "id": "huss3",
+   "t": 5.744,
+   "end": 6.164,
+   "text": "HUSS.",
+   "who": "n"
+  },
+  {
+   "id": "cut_knit",
+   "t": 6.494,
+   "end": 6.494
+  },
+  {
+   "id": "scarves",
+   "t": 6.593,
+   "end": 7.292,
+   "text": "Scarves.",
+   "who": "n"
+  },
+  {
+   "id": "sweaters",
+   "t": 7.571,
+   "end": 8.262,
+   "text": "Sweaters.",
+   "who": "n"
+  },
+  {
+   "id": "hat1",
+   "t": 8.641,
+   "end": 10.003,
+   "text": "Even a tiny hat",
+   "who": "n"
+  },
+  {
+   "id": "hat2",
+   "t": 10.153,
+   "end": 11.425,
+   "text": "for the mayor's cat.",
+   "who": "n"
+  },
+  {
+   "id": "cut_tea",
+   "t": 11.805,
+   "end": 11.805
+  },
+  {
+   "id": "teacup",
+   "t": 11.904,
+   "end": 15.267,
+   "text": "Nobody here lifts anything heavier than a teacup.",
+   "who": "n"
+  },
+  {
+   "id": "cut_night",
+   "t": 15.647,
+   "end": 15.647
+  },
+  {
+   "id": "butme",
+   "t": 15.746,
+   "end": 16.363,
+   "text": "But me?",
+   "who": "n"
+  },
+  {
+   "id": "fiveam",
+   "t": 16.792,
+   "end": 17.966,
+   "text": "Five A.M.",
+   "who": "n"
+  },
+  {
+   "id": "everyday",
+   "t": 18.295,
+   "end": 19.633,
+   "text": "Every single day.",
+   "who": "n"
+  },
+  {
+   "id": "mhuss1",
+   "t": 20.062,
+   "end": 20.515,
+   "text": "Huss...",
+   "who": "n"
+  },
+  {
+   "id": "mhuss2",
+   "t": 20.924,
+   "end": 21.312,
+   "text": "huss...",
+   "who": "n"
+  },
+  {
+   "id": "mhuss3",
+   "t": 21.721,
+   "end": 22.141,
+   "text": "HUSS.",
+   "who": "n"
+  },
+  {
+   "id": "cut_fest",
+   "t": 22.571,
+   "end": 22.571
+  },
+  {
+   "id": "onceayear",
+   "t": 22.67,
+   "end": 25.254,
+   "text": "Because once a year, this town faces...",
+   "who": "n"
+  },
+  {
+   "id": "picklejar",
+   "t": 25.733,
+   "end": 26.719,
+   "text": "the Pickle Jar.",
+   "who": "n"
+  },
+  {
+   "id": "sting_hold",
+   "t": 26.799,
+   "end": 27.799
+  },
+  {
+   "id": "mayor",
+   "t": 27.848,
+   "end": 28.973,
+   "text": "The mayor tried.",
+   "who": "n"
+  },
+  {
+   "id": "firemen",
+   "t": 29.352,
+   "end": 30.682,
+   "text": "The firemen tried.",
+   "who": "n"
+  },
+  {
+   "id": "steve",
+   "t": 31.061,
+   "end": 32.956,
+   "text": "Even Big Steve tried.",
+   "who": "n"
+  },
+  {
+   "id": "steve_line",
+   "t": 33.196,
+   "end": 34.216,
+   "text": "NNNGH! It's... STUCK!",
+   "who": "s"
+  },
+  {
+   "id": "then",
+   "t": 34.796,
+   "end": 35.257,
+   "text": "Then...",
+   "who": "n"
+  },
+  {
+   "id": "steppedup",
+   "t": 35.636,
+   "end": 36.63,
+   "text": "I stepped up.",
+   "who": "n"
+  },
+  {
+   "id": "twist",
+   "t": 36.86,
+   "end": 37.91
+  },
+  {
+   "id": "pop",
+   "t": 37.91,
+   "end": 39.16
+  },
+  {
+   "id": "nowlifts",
+   "t": 39.209,
+   "end": 42.375,
+   "text": "Now in this town, every grandma lifts.",
+   "who": "n"
+  },
+  {
+   "id": "chuss1",
+   "t": 42.704,
+   "end": 43.157,
+   "text": "Huss...",
+   "who": "n"
+  },
+  {
+   "id": "chuss2",
+   "t": 43.486,
+   "end": 43.873,
+   "text": "huss...",
+   "who": "n"
+  },
+  {
+   "id": "chuss3",
+   "t": 44.202,
+   "end": 44.622,
+   "text": "HUSS.",
+   "who": "n"
+  },
+  {
+   "id": "cut_steve",
+   "t": 45.052,
+   "end": 45.052
+  },
+  {
+   "id": "exceptsteve",
+   "t": 45.151,
+   "end": 46.547,
+   "text": "Except Big Steve.",
+   "who": "n"
+  },
+  {
+   "id": "steveknits",
+   "t": 46.876,
+   "end": 48.444,
+   "text": "Big Steve knits now.",
+   "who": "n"
+  },
+  {
+   "id": "cathat",
+   "t": 48.934,
+   "end": 50.294,
+   "text": "I made the cat a hat.",
+   "who": "s"
+  },
+  {
+   "id": "endcard",
+   "t": 50.674,
+   "end": 52.874
+  }
+ ]
+}
