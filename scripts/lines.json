@@ -1,0 +1,15 @@
+[
+ {"id":"s1_narr","shot":1,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","text":"[warm, playful] In this town, Gary has the worst superpower."},
+ {"id":"s2_narr","shot":2,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","text":"Lena flies. Omar stops the rain. Gary makes toast."},
+ {"id":"s3_kid","shot":3,"speaker":"KID","voice":"TX3LPaxmHKxFdv7VOQHJ","text":"That's it? Toast?"},
+ {"id":"s3_gary","shot":3,"speaker":"GARY","voice":"CwhRBWXzGAHq8TQ4Fs17","text":"[flat] Toast."},
+ {"id":"s4_narr","shot":4,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","text":"Every morning at seven, he makes two slices. Extra jam."},
+ {"id":"s5_rose","shot":5,"speaker":"ROSE","voice":"pFZP5JQG7iQjIQuC4Bku","text":"[polite, confused] I'm sorry, who are you?"},
+ {"id":"s5_gary","shot":5,"speaker":"GARY","voice":"CwhRBWXzGAHq8TQ4Fs17","text":"[gently] A neighbour. Hungry?"},
+ {"id":"s6_rose","shot":6,"speaker":"ROSE","voice":"pFZP5JQG7iQjIQuC4Bku","text":"[slowly] Gary? [warm, teasing] You burnt it again."},
+ {"id":"s7_narr","shot":7,"speaker":"NARRATOR","voice":"JBFqnCBsd6RMkjVDRZzb","text":"[soft] Whoever eats his toast remembers everything. For one minute.","preGap":0.8},
+ {"id":"s8_rose","shot":8,"speaker":"ROSE","reuse":"s5_rose"},
+ {"id":"s8_gary","shot":8,"speaker":"GARY","voice":"CwhRBWXzGAHq8TQ4Fs17","text":"[smiling, voice catching] Just a neighbour.","preGap":0.8},
+ {"id":"s9_kid","shot":9,"speaker":"KID","voice":"TX3LPaxmHKxFdv7VOQHJ","text":"[quietly] Tomorrow again?"},
+ {"id":"s9_gary","shot":9,"speaker":"GARY","voice":"CwhRBWXzGAHq8TQ4Fs17","text":"[soft smile] Seven o'clock."}
+]
