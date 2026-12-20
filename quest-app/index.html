@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Quest System</title>
+<style>
+body{margin:0;background:#05070f;color:#cfe8ff;font-family:system-ui,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.win{margin:20px;max-width:420px;width:100%;border:1px solid #3aa0ff;box-shadow:0 0 18px #1f6fd0aa,inset 0 0 18px #1f6fd055;background:#0a1222ee;padding:20px;border-radius:6px}
+h1{text-align:center;font-size:18px;letter-spacing:3px;border:1px solid #3aa0ff;padding:6px;margin:0 0 6px}
+.sub{text-align:center;font-size:13px;opacity:.8;margin-bottom:14px}
+.q{margin:12px 0}.row{display:flex;justify-content:space-between;font-size:15px}
+.bar{height:8px;background:#13233d;border-radius:4px;overflow:hidden;margin:5px 0}.fill{height:100%;background:linear-gradient(90deg,#3aa0ff,#9fd4ff);transition:width .3s}
+.btns{display:flex;gap:6px}button{flex:1;background:#0f2445;color:#cfe8ff;border:1px solid #3aa0ff;border-radius:4px;padding:6px;font-size:13px;cursor:pointer}
+button:active{background:#3aa0ff;color:#000}
+.done{color:#6dffb0}.warn{color:#ff6b6b;text-align:center;font-size:13px;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;margin-top:16px;border-top:1px solid #3aa0ff55;padding-top:12px}
+.clear{text-align:center;font-weight:bold;color:#6dffb0;margin-top:12px;letter-spacing:2px}
+</style></head><body><div class="win">
+<h1>[ DAILY QUEST ]</h1><div class="sub" id="sub"></div><div id="quests"></div>
+<div id="msg"></div><div class="stats" id="stats"></div>
+<button style="margin-top:14px;width:100%" onclick="if(confirm('Reset all progress?')){localStorage.removeItem('dq');location.reload()}">Reset</button>
+</div><script>
+const DAY=864e5, key=d=>d.toISOString().slice(0,10);
+let S=JSON.parse(localStorage.getItem('dq')||'null')||{start:key(new Date()),log:{},xp:0,streak:0,last:null};
+const save=()=>localStorage.setItem('dq',JSON.stringify(S));
+function monthIdx(){const s=new Date(S.start),n=new Date();return (n.getFullYear()-s.getFullYear())*12+n.getMonth()-s.getMonth()-(n.getDate()<s.getDate()?1:0)}
+function targets(){const t=Math.min(monthIdx()+1,4);return{"Push-ups":25*t,"Sit-ups":25*t,"Squats":25*t,"Run (km)":2.5*t}}
+const today=key(new Date());
+function check(){ // streak bookkeeping for missed days
+ if(S.last&&S.last!==today){const y=key(new Date(Date.now()-DAY));if(S.last!==y&&S.last<y)S.streak=0}
+}
+function isDone(){const T=targets(),L=S.log[today]||{};return Object.keys(T).every(k=>(L[k]||0)>=T[k])}
+function add(k,v){const L=S.log[today]=S.log[today]||{},was=isDone();L[k]=Math.max(0,+( (L[k]||0)+v).toFixed(1));
+ if(!was&&isDone()){S.xp+=100;S.cleared=(S.cleared||0)+1;S.streak=(S.last===key(new Date(Date.now()-DAY))?S.streak:0)+1;S.last=today}
+ save();render()}
+function render(){const T=targets(),L=S.log[today]||{},m=monthIdx();
+ const lvl=1+Math.floor(S.xp/300);
+ sub.textContent=`Month ${m+1} · Tier ${Math.min(m+1,4)}/4`+(m<3?` · next increase in ${daysToNext()} days`:' · MAX tier');
+ quests.innerHTML=Object.keys(T).map(k=>{const v=L[k]||0,p=Math.min(100,v/T[k]*100),step=k.includes('km')?0.5:5;
+  return `<div class="q"><div class="row"><span>${k}</span><span class="${v>=T[k]?'done':''}">[${v}/${T[k]}]</span></div>
+  <div class="bar"><div class="fill" style="width:${p}%"></div></div>
+  <div class="btns"><button onclick="add('${k}',-${step})">-${step}</button><button onclick="add('${k}',${step})">+${step}</button><button onclick="add('${k}',${step*2})">+${step*2}</button></div></div>`}).join('');
+ msg.innerHTML=isDone()?'<div class="clear">QUEST COMPLETE · +100 XP</div>':'<div class="warn">WARNING: Failure to complete the daily quest will reset your streak.</div>';
+ stats.innerHTML=`<div>LEVEL: <b>${lvl}</b></div><div>XP: ${S.xp%300}/300</div><div>STREAK: ${S.streak} 🔥</div><div>QUESTS CLEARED: ${S.cleared||0}</div>`;
+}
+function daysToNext(){const s=new Date(S.start),n=new Date(s);n.setMonth(s.getMonth()+monthIdx()+1);return Math.ceil((n-new Date())/DAY)}
+check();save();render();
+</script></body></html>
