@@ -1,46 +1,124 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03050c"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Quest">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <title>Daily Quest System</title>
 <style>
-body{margin:0;background:#05070f;color:#cfe8ff;font-family:system-ui,sans-serif;display:flex;justify-content:center;min-height:100vh}
-.win{margin:20px;max-width:420px;width:100%;border:1px solid #3aa0ff;box-shadow:0 0 18px #1f6fd0aa,inset 0 0 18px #1f6fd055;background:#0a1222ee;padding:20px;border-radius:6px}
-h1{text-align:center;font-size:18px;letter-spacing:3px;border:1px solid #3aa0ff;padding:6px;margin:0 0 6px}
-.sub{text-align:center;font-size:13px;opacity:.8;margin-bottom:14px}
-.q{margin:12px 0}.row{display:flex;justify-content:space-between;font-size:15px}
-.bar{height:8px;background:#13233d;border-radius:4px;overflow:hidden;margin:5px 0}.fill{height:100%;background:linear-gradient(90deg,#3aa0ff,#9fd4ff);transition:width .3s}
-.btns{display:flex;gap:6px}button{flex:1;background:#0f2445;color:#cfe8ff;border:1px solid #3aa0ff;border-radius:4px;padding:6px;font-size:13px;cursor:pointer}
-button:active{background:#3aa0ff;color:#000}
-.done{color:#6dffb0}.warn{color:#ff6b6b;text-align:center;font-size:13px;margin-top:10px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;margin-top:16px;border-top:1px solid #3aa0ff55;padding-top:12px}
-.clear{text-align:center;font-weight:bold;color:#6dffb0;margin-top:12px;letter-spacing:2px}
-</style></head><body><div class="win">
-<h1>[ DAILY QUEST ]</h1><div class="sub" id="sub"></div><div id="quests"></div>
-<div id="msg"></div><div class="stats" id="stats"></div>
-<button style="margin-top:14px;width:100%" onclick="if(confirm('Reset all progress?')){localStorage.removeItem('dq');location.reload()}">Reset</button>
-</div><script>
-const DAY=864e5, key=d=>d.toISOString().slice(0,10);
-let S=JSON.parse(localStorage.getItem('dq')||'null')||{start:key(new Date()),log:{},xp:0,streak:0,last:null};
-const save=()=>localStorage.setItem('dq',JSON.stringify(S));
-function monthIdx(){const s=new Date(S.start),n=new Date();return (n.getFullYear()-s.getFullYear())*12+n.getMonth()-s.getMonth()-(n.getDate()<s.getDate()?1:0)}
-function targets(){const t=Math.min(monthIdx()+1,4);return{"Push-ups":25*t,"Sit-ups":25*t,"Squats":25*t,"Run (km)":2.5*t}}
-const today=key(new Date());
-function check(){ // streak bookkeeping for missed days
- if(S.last&&S.last!==today){const y=key(new Date(Date.now()-DAY));if(S.last!==y&&S.last<y)S.streak=0}
-}
-function isDone(){const T=targets(),L=S.log[today]||{};return Object.keys(T).every(k=>(L[k]||0)>=T[k])}
-function add(k,v){const L=S.log[today]=S.log[today]||{},was=isDone();L[k]=Math.max(0,+( (L[k]||0)+v).toFixed(1));
- if(!was&&isDone()){S.xp+=100;S.cleared=(S.cleared||0)+1;S.streak=(S.last===key(new Date(Date.now()-DAY))?S.streak:0)+1;S.last=today}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;700&display=swap');
+:root{--c:#38b6ff;--c2:#a46bff;--ok:#4dffb5;--bad:#ff4d6d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:#03050c;color:#d6ecff;font-family:Rajdhani,system-ui,sans-serif;overflow-x:hidden;
+ padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#bg{position:fixed;inset:0;z-index:-1}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px);z-index:5}
+.wrap{max-width:440px;margin:0 auto;padding:18px 16px 40px}
+.panel{position:relative;background:linear-gradient(160deg,#0b1630dd,#060b1add);border:1px solid #38b6ff88;padding:18px;margin-bottom:16px;
+ clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+ box-shadow:inset 0 0 30px #38b6ff22;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.panel:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#38b6ff22,transparent);animation:sweep 5s infinite}
+@keyframes sweep{to{left:130%}}@keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}}
+.head{text-align:center}
+.tag{display:inline-block;font-family:Orbitron;font-size:11px;letter-spacing:4px;color:var(--c);border:1px solid var(--c);padding:4px 12px;margin-bottom:8px;
+ text-shadow:0 0 8px var(--c);box-shadow:0 0 12px #38b6ff55}
+h1{font-family:Orbitron;font-weight:800;font-size:26px;margin:4px 0;letter-spacing:3px;
+ background:linear-gradient(90deg,#fff,var(--c),var(--c2));-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #38b6ff88)}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:#8fb3d9;margin-top:6px}
+.meta b{color:#fff}
+.player{display:flex;align-items:center;gap:14px}
+.rank{width:64px;height:64px;flex:none;display:grid;place-items:center;font-family:Orbitron;font-weight:800;font-size:30px;
+ border:2px solid var(--c2);color:#fff;text-shadow:0 0 12px var(--c2);box-shadow:0 0 18px #a46bff77,inset 0 0 14px #a46bff55;
+ clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#1a0f33}
+.pinfo{flex:1}.lv{font-family:Orbitron;font-size:15px;letter-spacing:2px}
+.xpbar{height:6px;background:#0f1d38;margin:7px 0 4px;position:relative;overflow:hidden}
+.xpbar i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--c2),var(--c));box-shadow:0 0 10px var(--c);transition:width .6s}
+.small{font-size:12px;color:#7d9cc0;letter-spacing:1px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q{background:#08112499;border:1px solid #38b6ff33;padding:12px 8px;text-align:center;transition:.3s}
+.q.done{border-color:var(--ok);box-shadow:0 0 16px #4dffb544}
+.ring{width:88px;height:88px;margin:0 auto;position:relative}
+.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:6}
+.ring .tr{stroke:#12203d}.ring .pr{stroke:url(#g);stroke-linecap:round;transition:stroke-dashoffset .5s;filter:drop-shadow(0 0 4px var(--c))}
+.q.done .pr{stroke:var(--ok)}
+.ring span{position:absolute;inset:0;display:grid;place-content:center;font-family:Orbitron;font-size:17px;line-height:1.1}
+.ring small{font-size:10px;color:#7d9cc0}
+.qn{font-weight:700;letter-spacing:2px;margin:8px 0;font-size:14px;text-transform:uppercase}
+.btns{display:flex;gap:4px}
+button{flex:1;font-family:Orbitron;font-size:11px;background:#0d1f40;color:#d6ecff;border:1px solid #38b6ff66;padding:8px 0;cursor:pointer;transition:.15s}
+button:active{background:var(--c);color:#000;transform:scale(.94)}
+.status{font-family:Orbitron;text-align:center;letter-spacing:2px;font-size:13px;padding:12px}
+.status.bad{color:var(--bad);text-shadow:0 0 8px var(--bad);animation:blink 1.6s infinite}.status.ok{color:var(--ok);text-shadow:0 0 10px var(--ok)}
+@keyframes blink{50%{opacity:.45}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}
+.stats div{font-family:Orbitron;font-size:20px}.stats small{display:block;font-family:Rajdhani;font-size:11px;color:#7d9cc0;letter-spacing:2px}
+#ov{position:fixed;inset:0;display:none;place-items:center;background:#000c;z-index:10;backdrop-filter:blur(4px)}
+#ov.show{display:grid;animation:pop .4s both}
+#ov .panel{text-align:center;max-width:320px}
+#ov h2{font-family:Orbitron;color:var(--ok);text-shadow:0 0 14px var(--ok);letter-spacing:3px}
+.reset{background:none;border:none;color:#4a6588;font-size:11px;width:100%;margin-top:8px}
+#inst{display:none;width:100%;margin-bottom:16px;padding:12px;font-size:13px;letter-spacing:2px;border-color:var(--c2);box-shadow:0 0 14px #a46bff55}
+</style></head><body>
+<canvas id="bg"></canvas>
+<svg width="0" height="0"><defs><linearGradient id="g"><stop offset="0" stop-color="#a46bff"/><stop offset="1" stop-color="#38b6ff"/></linearGradient></defs></svg>
+<div class="wrap">
+ <button id="inst">⬇ INSTALL APP</button>
+ <div class="panel head"><div class="tag">◆ NOTIFICATION ◆</div><h1>DAILY QUEST</h1>
+  <div class="small">PREPARATION TO BECOME STRONG</div>
+  <div class="meta"><span>WEEK <b id="wk"></b></span><span id="nx"></span></div></div>
+ <div class="panel player"><div class="rank" id="rank">E</div>
+  <div class="pinfo"><div class="lv">LEVEL <b id="lv"></b> · <span id="title" class="small"></span></div>
+  <div class="xpbar"><i id="xp"></i></div><div class="small" id="xpt"></div></div></div>
+ <div class="panel"><div class="qgrid" id="quests"></div><div id="status"></div></div>
+ <div class="panel stats"><div id="st1"></div><div id="st2"></div><div id="st3"></div></div>
+ <button class="reset" onclick="if(confirm('Reset ALL progress?')){localStorage.removeItem('dq2');location.reload()}">reset progress</button>
+</div>
+<div id="ov" onclick="this.classList.remove('show')"><div class="panel"><div class="tag">◆ SYSTEM ◆</div><h2 id="ovh">QUEST COMPLETE</h2><div id="ovt"></div><p class="small">tap to continue</p></div></div>
+<script>
+const DAY=864e5,WEEK=7*DAY,key=d=>{d=new Date(d);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let S=JSON.parse(localStorage.getItem('dq2')||'null')||{start:new Date().setHours(0,0,0,0),log:{},xp:0,streak:0,best:0,cleared:0,last:null};
+const save=()=>localStorage.setItem('dq2',JSON.stringify(S));
+const today=key(Date.now()),yest=key(Date.now()-DAY);
+const week=()=>Math.floor((Date.now()-S.start)/WEEK); // 0-based
+// Week 1: 25 reps + 2.5 km. Every week: +5 reps, +0.25 km. Never stops.
+function targets(){const w=week();return{"Push-ups":25+5*w,"Sit-ups":25+5*w,"Squats":25+5*w,"Run":+(2.5+.25*w).toFixed(2)}}
+const unit=k=>k=="Run"?"km":"reps", step=k=>k=="Run"?.5:5;
+if(S.last&&S.last!==today&&S.last!==yest)S.streak=0;
+const lvlOf=xp=>{let l=1,need=200;while(xp>=need){xp-=need;l++;need=Math.round(need*1.08)}return{l,xp,need}};
+const RANKS=[[1,'E','Weakling'],[5,'D','Awakened'],[10,'C','Hunter'],[20,'B','Elite Hunter'],[35,'A','Ace'],[50,'S','Monarch']];
+const done=()=>{const T=targets(),L=S.log[today]||{};return Object.keys(T).every(k=>(L[k]||0)>=T[k])};
+function add(k,v){const L=S.log[today]=S.log[today]||{},was=done(),before=lvlOf(S.xp).l;
+ L[k]=Math.max(0,+((L[k]||0)+v).toFixed(2));if(navigator.vibrate)navigator.vibrate(15);
+ if(!was&&done()){S.streak=(S.last===yest?S.streak:0)+1;S.best=Math.max(S.best,S.streak);S.last=today;S.cleared++;
+  const gain=100+10*week()+5*Math.min(S.streak,20);S.xp+=gain;const after=lvlOf(S.xp).l;
+  ovh.textContent=after>before?'LEVEL UP!':'QUEST COMPLETE';
+  ovt.innerHTML=`+${gain} XP<br><span class="small">STREAK ${S.streak} · ${after>before?'LEVEL '+after:'REWARD RECEIVED'}</span>`;ov.classList.add('show')}
  save();render()}
-function render(){const T=targets(),L=S.log[today]||{},m=monthIdx();
- const lvl=1+Math.floor(S.xp/300);
- sub.textContent=`Month ${m+1} · Tier ${Math.min(m+1,4)}/4`+(m<3?` · next increase in ${daysToNext()} days`:' · MAX tier');
- quests.innerHTML=Object.keys(T).map(k=>{const v=L[k]||0,p=Math.min(100,v/T[k]*100),step=k.includes('km')?0.5:5;
-  return `<div class="q"><div class="row"><span>${k}</span><span class="${v>=T[k]?'done':''}">[${v}/${T[k]}]</span></div>
-  <div class="bar"><div class="fill" style="width:${p}%"></div></div>
-  <div class="btns"><button onclick="add('${k}',-${step})">-${step}</button><button onclick="add('${k}',${step})">+${step}</button><button onclick="add('${k}',${step*2})">+${step*2}</button></div></div>`}).join('');
- msg.innerHTML=isDone()?'<div class="clear">QUEST COMPLETE · +100 XP</div>':'<div class="warn">WARNING: Failure to complete the daily quest will reset your streak.</div>';
- stats.innerHTML=`<div>LEVEL: <b>${lvl}</b></div><div>XP: ${S.xp%300}/300</div><div>STREAK: ${S.streak} 🔥</div><div>QUESTS CLEARED: ${S.cleared||0}</div>`;
-}
-function daysToNext(){const s=new Date(S.start),n=new Date(s);n.setMonth(s.getMonth()+monthIdx()+1);return Math.ceil((n-new Date())/DAY)}
-check();save();render();
+function render(){const T=targets(),L=S.log[today]||{},w=week(),{l,xp,need}=lvlOf(S.xp),r=[...RANKS].reverse().find(x=>l>=x[0]);
+ wk.textContent=w+1;const left=Math.ceil((S.start+(w+1)*WEEK-Date.now())/DAY);nx.innerHTML=`NEXT INCREASE <b>${left}d</b>`;
+ rank.textContent=r[1];title.textContent=r[2].toUpperCase();lv.textContent=l;
+ document.getElementById('xp').style.width=xp/need*100+'%';xpt.textContent=`${xp} / ${need} XP`;
+ const C=2*Math.PI*38;
+ quests.innerHTML=Object.keys(T).map(k=>{const v=L[k]||0,p=Math.min(1,v/T[k]),s=step(k);
+  return `<div class="q ${v>=T[k]?'done':''}"><div class="ring"><svg width="88" height="88"><circle class="tr" cx="44" cy="44" r="38"/>
+  <circle class="pr" cx="44" cy="44" r="38" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>
+  <span>${v}<small>/ ${T[k]} ${unit(k)}</small></span></div><div class="qn">${k}</div>
+  <div class="btns"><button onclick="add('${k}',-${s})">−</button><button onclick="add('${k}',${s})">+${s}</button><button onclick="add('${k}',${s*2})">+${s*2}</button></div></div>`}).join('');
+ status.innerHTML=done()?'<div class="status ok">✔ QUEST CLEARED — SEE YOU TOMORROW</div>':'<div class="status bad">⚠ FAILURE TO COMPLETE WILL RESET YOUR STREAK</div>';
+ st1.innerHTML=`${S.streak}<small>STREAK</small>`;st2.innerHTML=`${S.best}<small>BEST</small>`;st3.innerHTML=`${S.cleared}<small>CLEARED</small>`}
+save();render();
+// background particles
+const cv=document.getElementById('bg'),x=cv.getContext('2d');let P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;P=Array.from({length:60},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,v:.2+Math.random()*.6,s:Math.random()*2}))}
+rs();onresize=rs;
+(function f(){const g=x.createRadialGradient(cv.width/2,0,0,cv.width/2,0,cv.height);g.addColorStop(0,'#0c1a3a');g.addColorStop(1,'#03050c');
+ x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);x.strokeStyle='#38b6ff10';
+ for(let i=0;i<cv.width;i+=40){x.beginPath();x.moveTo(i,0);x.lineTo(i,cv.height);x.stroke()}
+ for(let i=0;i<cv.height;i+=40){x.beginPath();x.moveTo(0,i);x.lineTo(cv.width,i);x.stroke()}
+ P.forEach(p=>{p.y-=p.v;if(p.y<0){p.y=cv.height;p.x=Math.random()*cv.width}x.fillStyle=`rgba(80,180,255,${.3+p.s/4})`;x.shadowBlur=8;x.shadowColor='#38b6ff';x.fillRect(p.x,p.y,p.s+.5,p.s+.5)});
+ x.shadowBlur=0;requestAnimationFrame(f)})();
+// install
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;inst.style.display='block'});
+inst.onclick=()=>{dp&&dp.prompt();inst.style.display='none'};
 </script></body></html>
